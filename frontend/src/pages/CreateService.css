@@ -1,0 +1,124 @@
+.create-service-page {
+    min-height: calc(100vh - 80px);
+    background: var(--bg-secondary);
+    padding: 2rem 0;
+}
+
+.create-service-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.create-service-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.create-service-header p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+}
+
+.create-service-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-form {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.service-tips {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.service-tips h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.service-tips ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-tips li {
+    padding: 0.75rem 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.service-tips li:last-child {
+    border-bottom: none;
+}
+
+.service-tips strong {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .create-service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-tips {
+        position: static;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .create-service-header h1 {
+        font-size: 2rem;
+    }
+
+    .service-form {
+        padding: 1.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
