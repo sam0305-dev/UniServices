@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
         unique: true,
         lowercase: true,
         trim: true,
-        match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email']
+        match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email']
     },
     password: {
         type: String,
@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['student', 'admin'],
         default: 'student'
+    },
+    primaryRole: {
+        type: String,
+        enum: ['buyer', 'seller', 'both'],
+        default: 'both'
     },
     bio: {
         type: String,
@@ -57,6 +62,46 @@ const userSchema = new mongoose.Schema({
         min: 0,
         max: 5
     },
+    hourlyRate: {
+        type: Number,
+        default: 0
+    },
+    title: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    portfolio: [{
+        title: String,
+        description: String,
+        imageUrl: String,
+        link: String,
+        createdAt: { type: Date, default: Date.now }
+    }],
+    languages: [{
+        language: String,
+        proficiency: {
+            type: String,
+            enum: ['Basic', 'Conversational', 'Fluent', 'Native', 'Bilingual']
+        }
+    }],
+    education: [{
+        institution: String,
+        degree: String,
+        fieldOfStudy: String,
+        startYear: Number,
+        endYear: Number,
+        description: String
+    }],
+    workHistory: [{
+        jobTitle: String,
+        company: String,
+        location: String,
+        from: Date,
+        to: Date,
+        current: Boolean,
+        description: String
+    }],
     totalReviews: {
         type: Number,
         default: 0

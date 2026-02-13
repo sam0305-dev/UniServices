@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
+import BackButton from '../components/BackButton';
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -40,6 +41,9 @@ const Login = () => {
         <div className="auth-page">
             <div className="auth-container">
                 <div className="auth-card animate-fade-in">
+                    <div className="mb-4">
+                        <BackButton />
+                    </div>
                     <div className="auth-header">
                         <h1>Welcome Back</h1>
                         <p>Sign in to your UniServices account</p>

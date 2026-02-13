@@ -28,11 +28,17 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/jobs', require('./routes/jobs'));
 app.use('/api/admin', adminRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'UniServices API is running' });
+});
+
+// Root route
+app.get('/', (req, res) => {
+    res.send('API is running...');
 });
 
 // Error handling middleware
@@ -48,10 +54,7 @@ app.use((err, req, res, next) => {
 // MongoDB Connection
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGODB_URI, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        });
+        await mongoose.connect(process.env.MONGODB_URI);
         console.log('✅ MongoDB Connected Successfully');
     } catch (error) {
         console.error('❌ MongoDB Connection Error:', error.message);

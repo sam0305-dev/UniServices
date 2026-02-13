@@ -37,7 +37,10 @@ router.get('/:id', async (req, res) => {
 // @access  Private
 router.put('/profile', protect, async (req, res) => {
     try {
-        const { name, bio, skills, university, major, profilePhoto } = req.body;
+        const {
+            name, bio, skills, university, major, profilePhoto, hourlyRate,
+            title, portfolio, languages, education, workHistory
+        } = req.body;
 
         const updateData = {};
         if (name) updateData.name = name;
@@ -46,6 +49,12 @@ router.put('/profile', protect, async (req, res) => {
         if (university !== undefined) updateData.university = university;
         if (major !== undefined) updateData.major = major;
         if (profilePhoto) updateData.profilePhoto = profilePhoto;
+        if (hourlyRate !== undefined) updateData.hourlyRate = hourlyRate;
+        if (title !== undefined) updateData.title = title;
+        if (portfolio) updateData.portfolio = portfolio;
+        if (languages) updateData.languages = languages;
+        if (education) updateData.education = education;
+        if (workHistory) updateData.workHistory = workHistory;
 
         const user = await User.findByIdAndUpdate(
             req.user._id,

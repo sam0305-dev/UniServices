@@ -25,6 +25,9 @@ const Navbar = () => {
                                 <Link to="/dashboard" className="nav-link">
                                     Dashboard
                                 </Link>
+                                <Link to="/jobs" className="nav-link">
+                                    Find Work
+                                </Link>
                                 <Link to="/my-services" className="nav-link">
                                     My Services
                                 </Link>
@@ -36,9 +39,14 @@ const Navbar = () => {
                                         👑 Admin
                                     </Link>
                                 )}
-                                <Link to="/create-service" className="btn btn-secondary btn-sm">
-                                    + Create Service
-                                </Link>
+                                <div className="flex gap-2">
+                                    <Link to="/create-service" className="btn btn-secondary btn-sm">
+                                        + Offer Service
+                                    </Link>
+                                    <Link to="/post-job" className="btn btn-primary btn-sm">
+                                        + Post Job
+                                    </Link>
+                                </div>
                                 <div className="nav-user">
                                     <Link to="/profile" className="user-avatar">
                                         <img
@@ -53,12 +61,17 @@ const Navbar = () => {
                             </>
                         ) : (
                             <>
-                                <Link to="/login" className="btn btn-ghost btn-sm">
-                                    Login
-                                </Link>
-                                <Link to="/register" className="btn btn-primary btn-sm">
-                                    Get Started
-                                </Link>
+                                <a href="/#hero" className="nav-link">Home</a>
+                                <a href="/#about" className="nav-link">About Us</a>
+                                <a href="/#services" className="nav-link">Services</a>
+                                <div className="ml-4 flex gap-2">
+                                    <Link to="/login" className="btn btn-ghost btn-sm">
+                                        Login
+                                    </Link>
+                                    <Link to="/register" className="btn btn-primary btn-sm">
+                                        Sign Up
+                                    </Link>
+                                </div>
                             </>
                         )}
                     </div>

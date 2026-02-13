@@ -126,8 +126,13 @@ const MyBookings = () => {
                             <div key={booking._id} className="booking-card">
                                 <div className="booking-header">
                                     <div>
-                                        <h3>{booking.service?.title}</h3>
+                                        <h3>{booking.service?.title || booking.job?.title || 'Untitled Booking'}</h3>
                                         <p className="booking-meta">
+                                            {booking.service ? (
+                                                <span className="badge badge-secondary mr-2">Service</span>
+                                            ) : (
+                                                <span className="badge badge-primary mr-2">Job</span>
+                                            )}
                                             {booking.buyer?._id === booking.seller?._id ? (
                                                 <>Provider: {booking.seller?.name}</>
                                             ) : (
@@ -188,9 +193,15 @@ const MyBookings = () => {
                                 <div className="booking-actions">
                                     <button
                                         className="btn btn-sm btn-outline"
-                                        onClick={() => navigate(`/services/${booking.service?._id}`)}
+                                        onClick={() => {
+                                            if (booking.service) {
+                                                navigate(`/services/${booking.service._id}`);
+                                            } else if (booking.job) {
+                                                navigate(`/jobs/${booking.job._id}`);
+                                            }
+                                        }}
                                     >
-                                        View Service
+                                        View {booking.service ? 'Service' : 'Job'}
                                     </button>
 
                                     {booking.status === 'pending' && (

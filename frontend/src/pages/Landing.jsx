@@ -37,10 +37,12 @@ const Landing = () => {
         { name: 'Writing', icon: '✍️', color: '#06b6d4' },
     ];
 
+
+
     return (
         <div className="landing">
             {/* Hero Section */}
-            <section className="hero">
+            <section id="hero" className="hero min-h-screen flex items-center justify-center relative">
                 <div className="hero-background">
                     <div className="hero-gradient"></div>
                 </div>
@@ -67,24 +69,42 @@ const Landing = () => {
                                     <Link to="/register" className="btn btn-primary btn-lg">
                                         Get Started Free
                                     </Link>
-                                    <Link to="/login" className="btn btn-outline btn-lg">
-                                        Sign In
-                                    </Link>
+                                    <div className="flex gap-4">
+                                        <Link to="/dashboard" className="btn btn-secondary btn-lg">
+                                            Browse Services
+                                        </Link>
+                                    </div>
                                 </>
                             )}
                         </div>
-                        <div className="hero-stats">
-                            <div className="stat">
-                                <div className="stat-number">1000+</div>
-                                <div className="stat-label">Students</div>
-                            </div>
-                            <div className="stat">
-                                <div className="stat-number">500+</div>
-                                <div className="stat-label">Services</div>
-                            </div>
-                            <div className="stat">
-                                <div className="stat-number">2000+</div>
-                                <div className="stat-label">Completed</div>
+                    </div>
+                </div>
+            </section>
+
+            {/* About Us Section */}
+            <section id="about" className="about-section min-h-screen flex items-center py-16">
+                <div className="container">
+                    <div className="about-content">
+                        <div className="about-text">
+                            <h2>About UniServices</h2>
+                            <p>
+                                UniServices was born from a simple idea: students have incredible skills, but lack a dedicated platform to share them.
+                                We bridge the gap between students who need help and those who can provide it.
+                            </p>
+                            <p>
+                                Whether you're an engineering student needing a logo, or a design student needing help with calculus,
+                                UniServices creates a community where talent meets opportunity. We believe in:
+                            </p>
+                            <ul className="about-list">
+                                <li>✨ <strong>Simplicity:</strong> Easy to book, easy to deliver.</li>
+                                <li>🤝 <strong>Community:</strong> Fostering connections across campuses.</li>
+                                <li>🚀 <strong>Growth:</strong> Helping students build portfolios and earn income.</li>
+                            </ul>
+                        </div>
+                        <div className="about-image">
+                            <div className="about-card">
+                                <h3>Our Mission</h3>
+                                <p>To empower every student to achieve financial independence through their skills.</p>
                             </div>
                         </div>
                     </div>
@@ -92,33 +112,34 @@ const Landing = () => {
             </section>
 
             {/* Categories Section */}
-            <section className="categories-section py-16">
+            <section id="services" className="categories-section min-h-screen flex items-center py-16">
                 <div className="container">
-                    <div className="section-header text-center mb-8">
+                    <div className="section-header text-center mb-12">
                         <h2>Popular Categories</h2>
                         <p className="text-secondary">Find the perfect service for your needs</p>
                     </div>
                     <div className="categories-grid">
                         {categories.map((category, index) => (
-                            <div
+                            <Link
+                                to={`/jobs?category=${category.name}`}
                                 key={index}
-                                className="category-card animate-fade-in"
+                                className="category-card animate-fade-in block"
                                 style={{ animationDelay: `${index * 100}ms` }}
                             >
                                 <div className="category-icon" style={{ background: `${category.color}20`, color: category.color }}>
                                     {category.icon}
                                 </div>
-                                <h3>{category.name}</h3>
-                            </div>
+                                <h3 className="text-gray-900 font-semibold">{category.name}</h3>
+                            </Link>
                         ))}
                     </div>
                 </div>
             </section>
 
             {/* Features Section */}
-            <section className="features-section py-16">
+            <section className="features-section min-h-screen flex items-center py-16 bg-gray-50">
                 <div className="container">
-                    <div className="section-header text-center mb-8">
+                    <div className="section-header text-center mb-12">
                         <h2>Why Choose UniServices?</h2>
                         <p className="text-secondary">The best platform for student services</p>
                     </div>
@@ -139,7 +160,7 @@ const Landing = () => {
             </section>
 
             {/* CTA Section */}
-            <section className="cta-section py-16">
+            <section className="cta-section min-h-screen flex items-center py-16">
                 <div className="container">
                     <div className="cta-card">
                         <h2>Ready to Get Started?</h2>
@@ -150,46 +171,14 @@ const Landing = () => {
                                     Create Your Service
                                 </Link>
                             ) : (
-                                <>
-                                    <Link to="/register" className="btn btn-secondary btn-lg">
-                                        Sign Up Now
-                                    </Link>
-                                    <Link to="/dashboard" className="btn btn-outline btn-lg">
-                                        Browse Services
-                                    </Link>
-                                </>
+                                <Link to="/register" className="btn btn-secondary btn-lg">
+                                    Sign Up Now
+                                </Link>
                             )}
                         </div>
                     </div>
                 </div>
             </section>
-
-            {/* Footer */}
-            <footer className="footer">
-                <div className="container">
-                    <div className="footer-content">
-                        <div className="footer-brand">
-                            <h3><span className="gradient-text">Uni</span>Services</h3>
-                            <p>Empowering students to help each other succeed</p>
-                        </div>
-                        <div className="footer-links">
-                            <div className="footer-column">
-                                <h4>Platform</h4>
-                                <Link to="/dashboard">Browse Services</Link>
-                                <Link to="/create-service">Offer Service</Link>
-                            </div>
-                            <div className="footer-column">
-                                <h4>Support</h4>
-                                <a href="#help">Help Center</a>
-                                <a href="#contact">Contact Us</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="footer-bottom">
-                        <p>&copy; 2026 UniServices. Built with ❤️ for students.</p>
-                    </div>
-                </div>
-            </footer>
         </div>
     );
 };

@@ -8,7 +8,7 @@ const { generateToken } = require('../middleware/auth');
 // @access  Public
 router.post('/register', async (req, res) => {
     try {
-        const { name, email, password, university, major } = req.body;
+        const { name, email, password, university, major, primaryRole, skills, hourlyRate, bio } = req.body;
 
         // Validation
         if (!name || !email || !password) {
@@ -33,7 +33,11 @@ router.post('/register', async (req, res) => {
             email,
             password,
             university: university || '',
-            major: major || ''
+            major: major || '',
+            primaryRole: primaryRole || 'both',
+            skills: skills || [],
+            hourlyRate: hourlyRate || 0,
+            bio: bio || ''
         });
 
         // Generate token

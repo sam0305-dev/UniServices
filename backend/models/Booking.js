@@ -3,8 +3,15 @@ const mongoose = require('mongoose');
 const bookingSchema = new mongoose.Schema({
     service: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Service',
-        required: true
+        ref: 'Service'
+    },
+    service: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Service'
+    },
+    job: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Job'
     },
     buyer: {
         type: mongoose.Schema.Types.ObjectId,

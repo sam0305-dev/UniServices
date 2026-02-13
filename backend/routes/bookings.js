@@ -1,7 +1,9 @@
 const express = require('express');
-const router = express.Router();
+const router = express('router');
 const Booking = require('../models/Booking');
 const Service = require('../models/Service');
+const Job = require('../models/Job');
+const Proposal = require('../models/Proposal');
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
 
@@ -369,6 +371,83 @@ router.post('/:id/message', protect, async (req, res) => {
         res.status(500).json({
             success: false,
             message: 'Error sending message'
+        });
+    }
+});
+
+// @route   POST /api/bookings/accept-proposal
+// @desc    Accept a proposal and create a booking
+// @access  Private
+router.post('/accept-proposal', protect, async (req, res) => {
+    try {
+        const { proposalId } = req.body;
+
+        const proposal = await Proposal.findById(proposalId)
+            .populate('job')
+            .populate('freelancer');
+
+        if (!proposal) {
+            return res.status(404).json({
+                success: false,
+                message: 'Proposal not found'
+            });
+        }
+
+        const job = proposal.job;
+
+        // Check ownership
+        if (job.client.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: 'Not authorized to accept this proposal'
+            });
+        }
+
+        if (proposal.status === 'accepted') {
+            return res.status(400).json({
+                success: false,
+                message: 'Proposal already accepted'
+            });
+        }
+
+        // Create Booking
+        // Note: Booking model expects 'service' and 'provider'. 
+        // We might need to adjust Booking model or create a dummy service for the job?
+        // Or simply add 'job' field to Booking model.
+        // For now, let's assume we can link it.
+        // Wait, the Booking model requires 'service'. 
+        // I need to update Booking model to allow 'job' instead of 'service'.
+
+        // Let's UPDATE Booking Model first.
+        // But since I am in bookings.js, I will write the logic assuming Booking model is updated.
+
+        const booking = await Booking.create({
+            buyer: req.user._id,
+            provider: proposal.freelancer._id,
+            job: job._id, // New field
+            // service: undefined, // Optional now
+            status: 'pending', // or 'in-progress' if acceptance means start
+            price: proposal.bidAmount
+        });
+
+        // Update Proposal status
+        proposal.status = 'accepted';
+        await proposal.save();
+
+        // Update Job status
+        job.status = 'in-progress'; // or keep open for multiple hires? Assume single hire for now.
+        await job.save();
+
+        res.status(201).json({
+            success: true,
+            message: 'Proposal accepted and booking created',
+            booking
+        });
+    } catch (error) {
+        console.error('Accept proposal error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error accepting proposal'
         });
     }
 });
